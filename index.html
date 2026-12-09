@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buon compleanno, mamma</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --notte: #0f1b2d;
+      --notte-2: #18294a;
+      --notte-3: #22375e;
+      --neve: #f4f7fb;
+      --ghiaccio: #c9d8ec;
+      --oro: #e8b04b;
+      --oro-scuro: #c98f2a;
+      --cuore: #e0475b;
+      --grigio: #8b9ab3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      background: radial-gradient(ellipse at top, var(--notte-3), var(--notte) 70%);
+      background-attachment: fixed;
+      color: var(--neve);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      display: none;
+      min-height: 100dvh;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+
+    /* ---------- Cuore iniziale ---------- */
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.9s ease;
+    }
+
+    #intro.fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      cursor: pointer;
+      animation: beat 1.3s ease-in-out infinite;
+      transition: transform 1.5s cubic-bezier(0.7, 0, 0.9, 0.5);
+    }
+
+    .heart svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--cuore);
+      filter: drop-shadow(0 10px 30px rgba(224, 71, 91, 0.45));
+    }
+
+    .heart .heart-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 38px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .heart-text .small {
+      font-size: 20px;
+      font-style: italic;
+    }
+
+    .heart-text .big {
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .heart.zoom {
+      animation: none;
+      transform: scale(14);
+    }
+
+    .heart.zoom .heart-text {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tap-hint {
+      margin-top: 26px;
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ghiaccio);
+      animation: blink 1.6s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.08); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.06); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+
+
+    /* ---------- Messaggio ---------- */
+
+    #message {
+      text-align: center;
+    }
+
+    #message.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 28px;
+    }
+
+    .line {
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      line-height: 1.25;
+      margin: 8px 0;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .line.last {
+      margin-top: 22px;
+      font-style: italic;
+      color: var(--oro);
+    }
+
+    .line.show,
+    .appear.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .appear {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+
+    /* ---------- Bottoni ---------- */
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 30px;
+      font-family: "Nunito", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-gold {
+      background: var(--oro);
+      color: var(--notte);
+      box-shadow: 0 8px 24px rgba(232, 176, 75, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ghiaccio);
+      border: 2px solid rgba(201, 216, 236, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    #message .btn {
+      margin-top: 44px;
+    }
+
+
+    /* ---------- Scelte ---------- */
+
+    #quiz {
+      padding: 18px 18px 120px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .road {
+      position: relative;
+      height: 46px;
+      margin: 6px 6px 22px;
+    }
+
+    .road-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 30px;
+      height: 6px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(90deg, var(--ghiaccio) 0 10px, transparent 10px 18px);
+      opacity: 0.45;
+    }
+
+    .road-done {
+      position: absolute;
+      left: 0;
+      top: 30px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--oro);
+      transition: width 0.7s ease;
+    }
+
+    .road-stop {
+      position: absolute;
+      top: 27px;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+      background: var(--notte-3);
+      border: 2px solid var(--ghiaccio);
+      transition: background 0.4s;
+    }
+
+    .road-stop.done {
+      background: var(--oro);
+      border-color: var(--oro);
+    }
+
+    .car {
+      position: absolute;
+      top: 0;
+      font-size: 28px;
+      margin-left: -16px;
+      transform: scaleX(-1);
+      transition: left 0.7s ease;
+    }
+
+    .step-count {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--oro);
+      font-weight: 800;
+    }
+
+    .step-title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 6px 0 6px;
+    }
+
+    .step-sub {
+      color: var(--ghiaccio);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .group-label {
+      margin: 18px 0 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ghiaccio);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-height: 100px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid rgba(201, 216, 236, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--neve);
+      text-align: left;
+      font-family: "Nunito", sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .opt:active {
+      transform: scale(0.97);
+    }
+
+    .opt .emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .opt .label {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .opt .hint {
+      font-size: 13px;
+      color: var(--ghiaccio);
+    }
+
+    .opt .check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--oro);
+      color: var(--notte);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .opt.on {
+      background: rgba(232, 176, 75, 0.16);
+      border-color: var(--oro);
+    }
+
+    .opt.on .check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .opt.off {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .opt.off .hint {
+      font-style: italic;
+    }
+
+    .opt.wide {
+      grid-column: 1 / -1;
+      min-height: 0;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--notte) 60%, rgba(15, 27, 45, 0));
+    }
+
+    .nav .btn-gold {
+      flex: 1;
+    }
+
+
+    /* ---------- Cartoline ---------- */
+
+    #results {
+      padding: 26px 18px 40px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    #results .head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    #results .head h2 {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    #results .head p {
+      color: var(--ghiaccio);
+    }
+
+    .postcard {
+      perspective: 1200px;
+      height: 340px;
+      margin-bottom: 20px;
+    }
+
+    .postcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .postcard.flipped .postcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    .front {
+      background: linear-gradient(160deg, var(--notte-3), #3b5a8c);
+      cursor: pointer;
+    }
+
+    .front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .front img.loaded {
+      opacity: 1;
+    }
+
+    .front .fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      opacity: 0.6;
+    }
+
+    .front .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 50px 18px 16px;
+      background: linear-gradient(to top, rgba(10, 18, 32, 0.92), rgba(10, 18, 32, 0));
+    }
+
+    .caption .place {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .caption .zone {
+      font-size: 14px;
+      color: var(--ghiaccio);
+      margin-top: 2px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 27, 45, 0.8);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .badge.rank {
+      left: auto;
+      right: 14px;
+      background: var(--oro);
+      color: var(--notte);
+    }
+
+    .turn {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ghiaccio);
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      background: var(--neve);
+      color: var(--notte);
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back h3 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .back .desc {
+      font-size: 14px;
+      margin: 8px 0 10px;
+      color: #33415c;
+    }
+
+    .back ul {
+      list-style: none;
+      font-size: 14px;
+      flex: 1;
+      overflow: auto;
+    }
+
+    .back li {
+      padding: 3px 0 3px 22px;
+      position: relative;
+    }
+
+    .back li::before {
+      content: "✦";
+      position: absolute;
+      left: 2px;
+      color: var(--oro-scuro);
+    }
+
+    .back .meta {
+      font-size: 13px;
+      color: #4b5874;
+      margin: 8px 0 12px;
+    }
+
+    .back .event {
+      font-weight: 700;
+      color: var(--cuore);
+    }
+
+    .back .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .back .actions .btn {
+      padding: 12px 18px;
+      font-size: 15px;
+    }
+
+    .back .actions .btn-gold {
+      flex: 1;
+    }
+
+    .back .actions .btn-ghost {
+      color: var(--notte);
+      border-color: rgba(15, 27, 45, 0.25);
+    }
+
+    .results-foot {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .credits {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--grigio);
+      text-align: center;
+    }
+
+
+    /* ---------- Buono viaggio ---------- */
+
+    #voucher.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .ticket {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      background: var(--neve);
+      color: var(--notte);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.5, 1);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7) rotate(-3deg); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+
+    .ticket-photo {
+      position: relative;
+      height: 140px;
+      background: linear-gradient(160deg, var(--notte-3), #3b5a8c);
+    }
+
+    .ticket-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ticket-photo .stamp {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--cuore);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .ticket-body {
+      padding: 16px 20px 6px;
+    }
+
+    .ticket-body .title {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--oro-scuro);
+      font-weight: 800;
+    }
+
+    .ticket-body h2 {
+      font-size: 28px;
+      line-height: 1.1;
+      margin: 4px 0 2px;
+    }
+
+    .ticket-body .zone {
+      color: #4b5874;
+      font-size: 14px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      margin: 14px 0 4px;
+    }
+
+    .field .k {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--grigio);
+      font-weight: 800;
+    }
+
+    .field .v {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .tear {
+      position: relative;
+      height: 26px;
+      margin: 8px 0 0;
+    }
+
+    .tear::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 12px;
+      border-top: 2px dashed rgba(15, 27, 45, 0.2);
+    }
+
+    .tear span {
+      position: absolute;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--notte);
+    }
+
+    .tear .l { left: -13px; }
+    .tear .r { right: -13px; }
+
+    .ticket-foot {
+      padding: 2px 20px 18px;
+      text-align: center;
+    }
+
+    .ticket-foot .screenshot {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--cuore);
+    }
+
+    .ticket-foot .from {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 15px;
+      margin-top: 4px;
+      color: #4b5874;
+    }
+
+    .change {
+      display: block;
+      margin: 14px auto 0;
+      background: none;
+      border: none;
+      color: var(--ghiaccio);
+      font-family: "Nunito", sans-serif;
+      font-size: 14px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      z-index: 30;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+
+    @media (max-width: 360px) {
+      .step-title { font-size: 26px; }
+      .line { font-size: 29px; }
+      .opt .label { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="snow"></canvas>
+
+
+  <!-- 1. Cuore -->
+  <div id="intro">
+    <div class="heart" id="heart">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <div class="heart-text">
+        <span class="small">Buon compleanno,</span>
+        <span class="big">mamma</span>
+      </div>
+    </div>
+    <div class="tap-hint" id="tapHint">tocca il cuore</div>
+  </div>
+
+
+  <!-- 2. Messaggio -->
+  <section class="screen" id="message">
+    <p class="line">Un viaggio.</p>
+    <p class="line">Tu e papà.</p>
+    <p class="line">Gennaio o febbraio.</p>
+    <p class="line last">Tutto il resto lo scegli tu.</p>
+    <button class="btn btn-gold appear" id="startBtn">Inizia a scegliere</button>
+  </section>
+
+
+  <!-- 3. Scelte -->
+  <section class="screen" id="quiz">
+    <div class="road" id="road"></div>
+    <div class="step-count" id="stepCount"></div>
+    <h2 class="step-title" id="stepTitle"></h2>
+    <p class="step-sub" id="stepSub"></p>
+    <div id="groups"></div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="backBtn">Indietro</button>
+      <button class="btn btn-gold" id="nextBtn">Avanti</button>
+    </div>
+  </section>
+
+
+  <!-- 4. Cartoline -->
+  <section class="screen" id="results">
+    <div class="head">
+      <h2>Ecco dove potreste andare</h2>
+      <p>Tocca una cartolina per girarla</p>
+    </div>
+    <div id="cards"></div>
+    <div class="results-foot">
+      <button class="btn btn-ghost" id="restartBtn">Rifacciamo</button>
+    </div>
+    <p class="credits">Foto da Wikipedia / Wikimedia Commons</p>
+  </section>
+
+
+  <!-- 5. Buono viaggio -->
+  <section class="screen" id="voucher">
+    <div>
+      <div class="ticket" id="ticket"></div>
+      <button class="change" id="changeBtn">Cambia meta</button>
+    </div>
+  </section>
+
+
+  <script>
+
+    // =====================================================
+    //  METE
+    //  ore = ore di macchina da casa (indicative, solo andata)
+    //  cat: montagna, citta, riviera, borghi
+    //  att: shopping, mercatini, panorami, neve, musei, cibo, eventi
+    //  dorm: centro, baita, agriturismo, vista
+    //  solo: attività valide solo in un mese (es. eventi: "feb")
+    // =====================================================
+
+    const DEST = [
+
+      // ---------- Montagna ----------
+
+      {
+        id: "courmayeur", nome: "Courmayeur e lo Skyway", zona: "Valle d'Aosta",
+        cat: ["montagna"], ore: 3, img: "Courmayeur", emoji: "🏔️",
+        freddo: true, funivie: true,
+        att: ["panorami", "neve", "cibo", "shopping"],
+        dorm: ["baita", "vista", "centro"],
+        desc: "Ai piedi del Monte Bianco. La funivia Skyway, con la cabina che ruota, sale fino a quasi 3.500 metri.",
+        fare: ["Skyway Monte Bianco fino a Punta Helbronner", "Passeggiata sulla neve in Val Ferret", "Shopping in via Roma, in centro", "Fontina e polenta nei ristoranti tipici"]
+      },
+      {
+        id: "cogne", nome: "Cogne e il Gran Paradiso", zona: "Valle d'Aosta",
+        cat: ["montagna"], ore: 3.25, img: "Cogne", emoji: "🌲",
+        freddo: true, tornanti: true, camminare: true,
+        att: ["panorami", "neve", "cibo"],
+        dorm: ["baita", "agriturismo", "vista"],
+        desc: "Villaggio di montagna con i prati innevati davanti al Gran Paradiso.",
+        fare: ["Passeggiata sui prati di Sant'Orso", "Le cascate di Lillaz, d'inverno ghiacciate", "Botteghe dei pizzi di Cogne", "Cena tipica valdostana"]
+      },
+      {
+        id: "cervinia", nome: "Breuil-Cervinia", zona: "Valle d'Aosta",
+        cat: ["montagna"], ore: 3.25, img: "Breuil-Cervinia", emoji: "🗻",
+        freddo: true, tornanti: true, funivie: true,
+        att: ["panorami", "neve"],
+        dorm: ["baita", "vista"],
+        desc: "Il Cervino visto da vicino, direttamente dal paese.",
+        fare: ["Vista sul Cervino dal centro del paese", "Funivia verso Plan Maison, anche per chi non scia", "Passeggiate sulla neve battuta", "Cioccolata calda in baita"]
+      },
+      {
+        id: "aosta", nome: "Aosta e i castelli", zona: "Valle d'Aosta",
+        cat: ["montagna", "citta"], ore: 2.75, img: "Aosta", emoji: "🏰",
+        att: ["musei", "cibo", "shopping", "mercatini", "eventi"],
+        solo: { mercatini: "gen", eventi: "gen" },
+        eventi: { gen: "Fiera di Sant'Orso, 30 e 31 gennaio: artigianato in tutto il centro" },
+        dorm: ["centro", "vista"],
+        desc: "Città romana in mezzo alle Alpi, con castelli tutto intorno. A fine gennaio c'è la Fiera di Sant'Orso, che si tiene da più di mille anni.",
+        fare: ["Teatro romano e Porta Pretoria", "Castello di Fénis, a pochi chilometri", "Forte di Bard, sulla strada", "Shopping in via Sant'Anselmo"]
+      },
+      {
+        id: "bolzano", nome: "Bolzano e il Renon", zona: "Alto Adige",
+        cat: ["montagna", "citta"], ore: 2.75, img: "Renon", emoji: "🚠",
+        freddo: true,
+        att: ["shopping", "panorami", "cibo", "musei", "neve"],
+        dorm: ["centro", "vista", "agriturismo"],
+        desc: "Shopping sotto i portici di Bolzano, poi in funivia sull'altopiano del Renon con vista sulle Dolomiti.",
+        fare: ["Via dei Portici e piazza Walther", "Funivia del Renon e trenino storico", "Museo di Ötzi, l'uomo venuto dal ghiaccio", "Canederli e strudel in un maso"]
+      },
+      {
+        id: "merano", nome: "Merano e Tirolo", zona: "Alto Adige",
+        cat: ["montagna", "borghi"], ore: 3, img: "Merano", emoji: "🍎",
+        att: ["shopping", "panorami", "cibo"],
+        dorm: ["centro", "vista", "agriturismo"],
+        desc: "Cittadina elegante con i portici pieni di negozi. Sopra, il paese di Tirolo con vista su tutta la valle.",
+        fare: ["Shopping sotto i Portici di Merano", "Passeggiata Tappeiner, sopra la città", "Paese di Tirolo e Castel Tirolo", "Pranzo in un maso tra i meleti"]
+      },
+      {
+        id: "bernina", nome: "Trenino Rosso del Bernina", zona: "Valtellina e Svizzera",
+        cat: ["montagna"], ore: 3, img: "Ferrovia del Bernina", emoji: "🚂",
+        estero: true, freddo: true,
+        att: ["panorami", "neve", "cibo", "shopping"],
+        dorm: ["centro", "agriturismo", "vista"],
+        desc: "Da Tirano a St. Moritz su uno dei treni più panoramici d'Europa, tra ghiacciai e laghi gelati. È patrimonio UNESCO.",
+        fare: ["Treno Tirano – St. Moritz, andata e ritorno in giornata", "Sosta all'Alp Grüm, sopra il ghiacciaio", "Pizzoccheri e sciatt in Valtellina", "Passeggiata nel centro di St. Moritz"]
+      },
+      {
+        id: "livigno", nome: "Livigno", zona: "Valtellina",
+        cat: ["montagna"], ore: 3.75, img: "Livigno", emoji: "🛍️",
+        freddo: true, tornanti: true,
+        att: ["shopping", "neve", "panorami"],
+        dorm: ["baita", "vista", "centro"],
+        desc: "Paese alpino a quasi 1.900 metri. È zona extra-doganale: shopping con prezzi più bassi.",
+        fare: ["Shopping duty free in centro", "Passeggiata sulla neve lungo il lago", "Piscine con vista sulle montagne", "Cena in baita"]
+      },
+      {
+        id: "bormio", nome: "Bormio", zona: "Valtellina",
+        cat: ["montagna", "borghi"], ore: 3.5, img: "Bormio", emoji: "⛰️",
+        freddo: true,
+        att: ["panorami", "cibo", "neve", "shopping"],
+        dorm: ["centro", "vista"],
+        desc: "Borgo storico di montagna, con il centro antico e le vie dei negozi.",
+        fare: ["Centro storico e via Roma", "Passeggiate sulla neve in Valdidentro", "Bresaola e pizzoccheri", "Vista sull'Ortles"]
+      },
+      {
+        id: "funes", nome: "Val di Funes", zona: "Dolomiti, Alto Adige",
+        cat: ["montagna"], ore: 3.25, img: "Val di Funes", emoji: "⛪",
+        freddo: true, camminare: true,
+        att: ["panorami", "neve", "cibo"],
+        dorm: ["agriturismo", "baita", "vista"],
+        desc: "La chiesetta di San Giovanni in Ranui con le Odle dietro: una delle viste più famose delle Dolomiti.",
+        fare: ["San Giovanni in Ranui e Santa Maddalena", "Passeggiata sulla neve verso le Odle", "Pranzo in un maso", "Bressanone e i suoi portici, a mezz'ora"]
+      },
+      {
+        id: "siusi", nome: "Alpe di Siusi e Castelrotto", zona: "Dolomiti, Alto Adige",
+        cat: ["montagna"], ore: 3.25, img: "Alpe di Siusi", emoji: "🐴",
+        freddo: true, funivie: true, camminare: true,
+        att: ["panorami", "neve", "cibo"],
+        dorm: ["baita", "vista", "agriturismo"],
+        desc: "Il più grande alpeggio d'Europa: si sale in cabinovia e si passeggia sulla neve con lo Sciliar davanti.",
+        fare: ["Cabinovia da Siusi all'Alpe", "Giro in carrozza a cavalli sulla neve", "Il paese di Castelrotto", "Pranzo in un rifugio con vista"]
+      },
+      {
+        id: "ortisei", nome: "Ortisei e la Val Gardena", zona: "Dolomiti, Alto Adige",
+        cat: ["montagna"], ore: 3.25, img: "Ortisei", emoji: "🪵",
+        freddo: true,
+        att: ["shopping", "panorami", "neve", "cibo"],
+        dorm: ["centro", "vista", "baita"],
+        desc: "Il paese più vivace della Val Gardena, famoso per le sculture in legno.",
+        fare: ["Botteghe di artigianato in legno", "Salita in funivia per la vista sulle Dolomiti", "Passeggiata nel centro pedonale", "Cena ladina"]
+      },
+      {
+        id: "carezza", nome: "Lago di Carezza e Val di Fassa", zona: "Dolomiti",
+        cat: ["montagna"], ore: 3.25, img: "Lago di Carezza", emoji: "🧊",
+        freddo: true, tornanti: true,
+        att: ["panorami", "neve", "cibo"],
+        dorm: ["baita", "vista"],
+        desc: "Lago ghiacciato con il Latemar alle spalle, poi i paesi della Val di Fassa.",
+        fare: ["Lago di Carezza ghiacciato", "Passeggiata a Moena e Canazei", "Vista sul Catinaccio", "Formaggio Puzzone di Moena"]
+      },
+      {
+        id: "cortina", nome: "Cortina d'Ampezzo", zona: "Dolomiti, Veneto",
+        cat: ["montagna"], ore: 4, img: "Cortina d'Ampezzo", emoji: "✨",
+        freddo: true, funivie: true, affollato: true,
+        att: ["shopping", "panorami", "neve", "cibo"],
+        dorm: ["centro", "vista", "baita"],
+        desc: "La regina delle Dolomiti: Corso Italia per lo shopping e funivie panoramiche.",
+        fare: ["Shopping in Corso Italia", "Funivia panoramica sulle Tofane o sul Faloria", "Lago di Misurina ghiacciato, con vista sulle Tre Cime", "Aperitivo in centro"]
+      },
+      {
+        id: "braies", nome: "Lago di Braies e Alta Pusteria", zona: "Dolomiti, Alto Adige",
+        cat: ["montagna"], ore: 4.25, img: "Lago di Braies", emoji: "❄️",
+        freddo: true, affollato: true, camminare: true,
+        att: ["panorami", "neve", "cibo", "shopping"],
+        dorm: ["baita", "agriturismo", "vista"],
+        desc: "Il lago più fotografato delle Dolomiti, d'inverno ghiacciato. Vicino ci sono San Candido e Dobbiaco.",
+        fare: ["Giro del lago ghiacciato", "San Candido, borgo pedonale con negozi", "Passeggiata a Dobbiaco", "Cena in un maso"]
+      },
+      {
+        id: "innsbruck", nome: "Innsbruck", zona: "Tirolo, Austria",
+        cat: ["montagna", "citta"], ore: 4, img: "Innsbruck", emoji: "🇦🇹",
+        estero: true, freddo: true, funivie: true,
+        att: ["shopping", "musei", "panorami", "cibo"],
+        dorm: ["centro", "vista"],
+        desc: "Città alpina con la funivia che parte dal centro e sale a oltre 2.000 metri.",
+        fare: ["Funivia Nordkette dal centro città", "Tettuccio d'oro e centro storico", "Mondi di Cristallo Swarovski, a Wattens", "Strudel e Sachertorte"]
+      },
+      {
+        id: "stmoritz", nome: "St. Moritz", zona: "Engadina, Svizzera",
+        cat: ["montagna"], ore: 4, img: "Sankt Moritz", en: "St. Moritz", emoji: "💎",
+        estero: true, freddo: true, tornanti: true,
+        att: ["shopping", "panorami", "neve", "eventi"],
+        solo: { eventi: "feb" },
+        eventi: { feb: "A febbraio sul lago ghiacciato si tengono spesso eventi, come le corse dei cavalli" },
+        dorm: ["centro", "vista"],
+        desc: "Località di lusso dell'Engadina, con il lago ghiacciato e le boutique.",
+        fare: ["Shopping nelle vie del centro", "Passeggiata sul lago ghiacciato", "Funicolare verso Corviglia per la vista", "Cena in un ristorante con vista sul lago"]
+      },
+      {
+        id: "asiago", nome: "Altopiano di Asiago", zona: "Veneto",
+        cat: ["montagna"], ore: 2.5, img: "Asiago", emoji: "🧀",
+        freddo: true, tornanti: true,
+        att: ["panorami", "neve", "cibo"],
+        dorm: ["baita", "agriturismo", "vista"],
+        desc: "Altopiano tranquillo, con boschi innevati e il famoso formaggio.",
+        fare: ["Passeggiate sulla neve nei boschi", "Il centro di Asiago", "Caseifici e formaggio Asiago", "Sacrario militare con vista"]
+      },
+      {
+        id: "abetone", nome: "Abetone e l'Appennino", zona: "Toscana",
+        cat: ["montagna"], ore: 2, img: "Abetone", emoji: "🌲",
+        freddo: true, tornanti: true,
+        att: ["neve", "panorami", "cibo"],
+        dorm: ["baita", "vista"],
+        desc: "La montagna più vicina: boschi di abeti innevati a circa due ore da casa.",
+        fare: ["Passeggiata nella foresta dell'Abetone", "Ciaspolata facile", "Funghi e castagne nei ristoranti", "Lucca, a un'ora, sulla strada del ritorno"]
+      },
+
+
+      // ---------- Città d'arte e shopping ----------
+
+      {
+        id: "torino", nome: "Torino", zona: "Piemonte",
+        cat: ["citta"], ore: 2, img: "Torino", emoji: "☕",
+        att: ["shopping", "mercatini", "musei", "cibo"],
+        dorm: ["centro"],
+        desc: "Elegante e piena di portici: perfetta per shopping, musei e cioccolata.",
+        fare: ["Shopping in via Roma e via Garibaldi", "Museo Egizio", "Gran Balôn, il mercatino della seconda domenica del mese", "Bicerin in un caffè storico"]
+      },
+      {
+        id: "milano", nome: "Milano", zona: "Lombardia",
+        cat: ["citta"], ore: 1.25, img: "Milano", emoji: "🛍️",
+        affollato: true,
+        att: ["shopping", "musei", "cibo"],
+        dorm: ["centro"],
+        desc: "La capitale dello shopping, a poco più di un'ora. A gennaio ci sono i saldi.",
+        fare: ["Quadrilatero della moda e corso Vittorio Emanuele", "Duomo e le sue terrazze", "Galleria Vittorio Emanuele", "Navigli la sera"]
+      },
+      {
+        id: "verona", nome: "Verona", zona: "Veneto",
+        cat: ["citta"], ore: 1.5, img: "Verona", emoji: "💘",
+        att: ["shopping", "musei", "cibo"],
+        dorm: ["centro", "agriturismo"],
+        desc: "Arena, piazza delle Erbe e via Mazzini per lo shopping.",
+        fare: ["Via Mazzini, la via dello shopping", "Arena e casa di Giulietta", "Piazza delle Erbe", "Centro commerciale Adigeo"]
+      },
+      {
+        id: "firenze", nome: "Firenze", zona: "Toscana",
+        cat: ["citta"], ore: 2, img: "Firenze", emoji: "🎨",
+        affollato: true,
+        att: ["shopping", "musei", "cibo", "mercatini"],
+        dorm: ["centro", "vista"],
+        desc: "Arte ovunque e, vicino, due grandi outlet.",
+        fare: ["Galleria degli Uffizi e Duomo", "Mercato di San Lorenzo e Mercato Centrale", "Outlet The Mall o Barberino", "Tramonto da piazzale Michelangelo"]
+      },
+      {
+        id: "venezia", nome: "Venezia", zona: "Veneto",
+        cat: ["citta"], ore: 2.5, img: "Venezia", emoji: "🎭",
+        affollato: true, camminare: true,
+        att: ["musei", "shopping", "eventi", "cibo"],
+        solo: { eventi: "feb" },
+        eventi: { feb: "Carnevale di Venezia, fino al 9 febbraio" },
+        dorm: ["centro", "vista"],
+        desc: "Unica al mondo. Nei primi giorni di febbraio c'è il Carnevale.",
+        fare: ["Piazza San Marco e Palazzo Ducale", "Shopping alle Mercerie e a Rialto", "Murano e Burano in vaporetto", "Outlet di Noventa di Piave, sulla strada"]
+      },
+      {
+        id: "bologna", nome: "Bologna", zona: "Emilia-Romagna",
+        cat: ["citta"], ore: 1, img: "Bologna", emoji: "🍝",
+        att: ["cibo", "shopping", "musei"],
+        dorm: ["centro"],
+        desc: "Portici, tortellini e negozi a un'ora da casa.",
+        fare: ["Le Due Torri e piazza Maggiore", "Il Quadrilatero, il mercato storico", "Shopping in via dell'Indipendenza", "Salita panoramica a San Luca"]
+      },
+      {
+        id: "mantova", nome: "Mantova", zona: "Lombardia",
+        cat: ["citta", "borghi"], ore: 1, img: "Mantova", emoji: "🏛️",
+        att: ["musei", "cibo"],
+        dorm: ["centro"],
+        desc: "Città dei Gonzaga sui laghi, piccola e tranquilla.",
+        fare: ["Palazzo Ducale e la Camera degli Sposi", "Palazzo Te", "Tortelli di zucca", "Passeggiata sul lungolago"]
+      },
+      {
+        id: "lucca", nome: "Lucca", zona: "Toscana",
+        cat: ["citta", "borghi"], ore: 2, img: "Lucca", emoji: "🧱",
+        att: ["mercatini", "cibo", "musei", "shopping"],
+        dorm: ["centro", "agriturismo"],
+        desc: "Città dentro le mura, con un grande mercato dell'antiquariato ogni mese.",
+        fare: ["Giro delle mura a piedi", "Mercato antiquario (terzo weekend del mese)", "Piazza dell'Anfiteatro", "Via Fillungo per lo shopping"]
+      },
+      {
+        id: "arezzo", nome: "Arezzo", zona: "Toscana",
+        cat: ["citta", "borghi"], ore: 2.75, img: "Arezzo", emoji: "🏺",
+        att: ["mercatini", "musei", "cibo"],
+        dorm: ["centro", "agriturismo"],
+        desc: "Ospita una delle fiere di antiquariato più grandi d'Italia.",
+        fare: ["Fiera Antiquaria (primo weekend del mese)", "Piazza Grande", "Affreschi di Piero della Francesca", "Cortona, a mezz'ora"]
+      },
+      {
+        id: "siena", nome: "Siena", zona: "Toscana",
+        cat: ["citta", "borghi"], ore: 2.75, img: "Siena", emoji: "🐎",
+        att: ["musei", "cibo", "shopping"],
+        dorm: ["centro", "agriturismo", "vista"],
+        desc: "Medievale e tutta da girare a piedi, in mezzo alle colline.",
+        fare: ["Piazza del Campo e Torre del Mangia", "Duomo di Siena", "Panforte e ricciarelli", "Monteriggioni, sulla strada"]
+      },
+      {
+        id: "padova", nome: "Padova", zona: "Veneto",
+        cat: ["citta"], ore: 2, img: "Padova", emoji: "🖼️",
+        att: ["musei", "shopping", "cibo"],
+        dorm: ["centro"],
+        desc: "Città d'arte vivace, con piazze piene di negozi e bar.",
+        fare: ["Cappella degli Scrovegni", "Piazza delle Erbe e Palazzo della Ragione", "Basilica del Santo", "Prato della Valle"]
+      },
+      {
+        id: "genova", nome: "Genova", zona: "Liguria",
+        cat: ["citta", "riviera"], ore: 2, img: "Genova", emoji: "🐠",
+        att: ["shopping", "musei", "cibo"],
+        dorm: ["centro", "vista"],
+        desc: "Città di mare con i caruggi. Sulla strada c'è l'outlet di Serravalle.",
+        fare: ["Acquario e Porto Antico", "Via Garibaldi e i caruggi", "Outlet di Serravalle, sulla strada", "Focaccia e pesto"]
+      },
+      {
+        id: "trieste", nome: "Trieste", zona: "Friuli-Venezia Giulia",
+        cat: ["citta", "riviera"], ore: 3.75, img: "Trieste", emoji: "⚓",
+        att: ["musei", "cibo", "panorami"],
+        dorm: ["centro", "vista"],
+        desc: "Città mitteleuropea affacciata sul mare, famosa per i caffè storici.",
+        fare: ["Piazza Unità d'Italia sul mare", "Castello di Miramare", "Caffè storici", "Vista dal Carso"]
+      },
+      {
+        id: "lugano", nome: "Lugano", zona: "Canton Ticino, Svizzera",
+        cat: ["citta", "borghi"], ore: 2.5, img: "Lugano", emoji: "🇨🇭",
+        estero: true,
+        att: ["shopping", "panorami", "cibo"],
+        dorm: ["centro", "vista"],
+        desc: "Città sul lago con il centro elegante e l'outlet FoxTown a pochi minuti.",
+        fare: ["Via Nassa per lo shopping", "Funicolare del Monte Brè per la vista", "Outlet FoxTown a Mendrisio", "Lungolago e Parco Ciani"]
+      },
+      {
+        id: "lubiana", nome: "Lubiana e Bled", zona: "Slovenia",
+        cat: ["citta"], ore: 4.5, img: "Lubiana", emoji: "🐉",
+        estero: true,
+        att: ["musei", "cibo", "shopping", "panorami"],
+        dorm: ["centro", "vista"],
+        desc: "Capitale piccola e romantica, a mezz'ora dal lago di Bled.",
+        fare: ["Centro pedonale lungo il fiume", "Castello, raggiungibile in funicolare", "Mercato centrale", "Lago di Bled, a mezz'ora"]
+      },
+      {
+        id: "salisburgo", nome: "Salisburgo", zona: "Austria",
+        cat: ["citta"], ore: 5, img: "Salisburgo", emoji: "🎻",
+        estero: true,
+        att: ["shopping", "musei", "panorami", "cibo", "eventi"],
+        solo: { eventi: "gen" },
+        eventi: { gen: "Settimana di Mozart, a fine gennaio" },
+        dorm: ["centro", "vista"],
+        desc: "La città di Mozart, tra palazzi barocchi e montagne innevate.",
+        fare: ["Getreidegasse, la via dei negozi", "Casa natale di Mozart", "Fortezza Hohensalzburg", "Sachertorte in un caffè storico"]
+      },
+
+
+      // ---------- Riviera d'inverno ----------
+
+      {
+        id: "camogli", nome: "Camogli e Portofino", zona: "Liguria",
+        cat: ["riviera"], ore: 2, img: "Camogli", emoji: "⛵",
+        camminare: true,
+        att: ["panorami", "cibo", "shopping"],
+        dorm: ["vista", "centro"],
+        desc: "Case colorate sul mare e passeggiate al sole, anche d'inverno.",
+        fare: ["Lungomare di Camogli", "Portofino e la sua piazzetta", "Santa Margherita Ligure", "Focaccia di Recco"]
+      },
+      {
+        id: "cinqueterre", nome: "Cinque Terre e Portovenere", zona: "Liguria",
+        cat: ["riviera", "borghi"], ore: 1.75, img: "Cinque Terre", emoji: "🌈",
+        camminare: true,
+        att: ["panorami", "cibo"],
+        dorm: ["vista", "agriturismo"],
+        desc: "I cinque borghi sul mare, d'inverno senza la folla dell'estate.",
+        fare: ["Treno tra i cinque paesi", "Portovenere e la chiesa sul mare", "Vino Sciacchetrà", "Tramonto a Manarola"]
+      },
+      {
+        id: "lerici", nome: "Lerici e il Golfo dei Poeti", zona: "Liguria",
+        cat: ["riviera", "borghi"], ore: 1.5, img: "Lerici", emoji: "🏖️",
+        att: ["panorami", "cibo"],
+        dorm: ["vista", "centro"],
+        desc: "Borgo sul mare con il castello, a un'ora e mezza da casa.",
+        fare: ["Castello di Lerici", "Passeggiata fino a San Terenzo", "Tellaro, borgo sul mare", "Portovenere, vicino"]
+      },
+      {
+        id: "viareggio", nome: "Viareggio e il Carnevale", zona: "Toscana",
+        cat: ["riviera"], ore: 1.75, img: "Viareggio", emoji: "🎉",
+        affollato: true,
+        att: ["eventi", "shopping", "cibo"],
+        solo: { eventi: "feb" },
+        eventi: { feb: "Sfilate dei carri di Carnevale nei weekend" },
+        dorm: ["centro", "vista"],
+        desc: "Passeggiata liberty sul mare e, a Carnevale, i carri giganti.",
+        fare: ["Pietrasanta, borgo degli artisti", "Passeggiata liberty sul mare", "Pesce fresco", "Lucca, a mezz'ora"]
+      },
+      {
+        id: "alassio", nome: "Alassio e Finale Ligure", zona: "Liguria",
+        cat: ["riviera", "borghi"], ore: 2.75, img: "Alassio", emoji: "☀️",
+        att: ["panorami", "cibo", "shopping"],
+        dorm: ["vista", "centro"],
+        desc: "Riviera di Ponente: clima mite e lungomare al sole.",
+        fare: ["Il Budello, la via dei negozi di Alassio", "Il Muretto di Alassio", "Finalborgo, borgo medievale", "Passeggiata sul lungomare"]
+      },
+      {
+        id: "sanremo", nome: "Sanremo", zona: "Liguria",
+        cat: ["riviera", "citta"], ore: 3, img: "Sanremo", emoji: "🎤",
+        att: ["shopping", "cibo", "panorami", "eventi"],
+        solo: { eventi: "feb" },
+        eventi: { feb: "Festival di Sanremo, di solito a febbraio" },
+        dorm: ["centro", "vista"],
+        desc: "La città dei fiori, con il clima più mite della Liguria.",
+        fare: ["Corso Matteotti per lo shopping", "La Pigna, la città vecchia", "Lungomare al sole", "Bussana Vecchia, il borgo degli artisti"]
+      },
+      {
+        id: "mentone", nome: "Mentone e Monaco", zona: "Costa Azzurra, Francia",
+        cat: ["riviera"], ore: 3.5, img: "Mentone", emoji: "🍋",
+        estero: true,
+        att: ["eventi", "panorami", "cibo", "shopping"],
+        solo: { eventi: "feb" },
+        eventi: { feb: "Festa dei Limoni, da metà febbraio" },
+        dorm: ["vista", "centro"],
+        desc: "Città vecchia colorata sul mare. A febbraio c'è la Festa dei Limoni.",
+        fare: ["Passeggiata sul lungomare fino all'Italia", "Città vecchia sul mare", "Giardini di limoni e agrumi", "Monaco, a 20 minuti"]
+      },
+      {
+        id: "nizza", nome: "Nizza", zona: "Costa Azzurra, Francia",
+        cat: ["riviera", "citta"], ore: 3.75, img: "Nizza", emoji: "🌴",
+        estero: true,
+        att: ["shopping", "musei", "cibo", "mercatini", "eventi"],
+        solo: { eventi: "feb" },
+        eventi: { feb: "Carnevale di Nizza, a febbraio" },
+        dorm: ["centro", "vista"],
+        desc: "Promenade sul mare, mercati e shopping. A febbraio c'è il Carnevale.",
+        fare: ["Promenade des Anglais", "Cours Saleya, il mercato dei fiori", "Shopping in avenue Jean Médecin", "Vista dalla collina del Castello"]
+      },
+
+
+      // ---------- Borghi e buon cibo ----------
+
+      {
+        id: "langhe", nome: "Langhe", zona: "Piemonte",
+        cat: ["borghi"], ore: 2.5, img: "Langhe", emoji: "🍷",
+        att: ["cibo", "panorami"],
+        dorm: ["agriturismo", "vista"],
+        desc: "Colline di vigneti, castelli e la cucina piemontese.",
+        fare: ["Alba e le sue vie", "Barolo e La Morra, con vista sulle colline", "Cantine con degustazione", "Tajarin e nocciole"]
+      },
+      {
+        id: "valpolicella", nome: "Valpolicella e Lago di Garda", zona: "Veneto",
+        cat: ["borghi"], ore: 1.5, img: "Valpolicella", emoji: "🍇",
+        att: ["cibo", "panorami"],
+        dorm: ["agriturismo", "vista"],
+        desc: "Cantine dell'Amarone e borghi sul lago, tranquilli d'inverno.",
+        fare: ["Cantine dell'Amarone", "Lazise e Bardolino sul lago", "Sirmione", "Verona, a 20 minuti"]
+      },
+      {
+        id: "franciacorta", nome: "Franciacorta e Lago d'Iseo", zona: "Lombardia",
+        cat: ["borghi"], ore: 1.25, img: "Franciacorta", emoji: "🥂",
+        att: ["cibo", "panorami", "shopping"],
+        dorm: ["agriturismo", "vista"],
+        desc: "Bollicine, colline e Montisola, l'isola in mezzo al lago.",
+        fare: ["Cantine di Franciacorta", "Montisola in traghetto", "Franciacorta Outlet Village", "Il borgo di Iseo"]
+      },
+      {
+        id: "bellagio", nome: "Bellagio e il Lago di Como", zona: "Lombardia",
+        cat: ["borghi"], ore: 2.25, img: "Bellagio", emoji: "🛥️",
+        att: ["panorami", "cibo", "shopping"],
+        dorm: ["vista", "centro"],
+        desc: "La perla del lago: scalinate, botteghe e traghetti.",
+        fare: ["Le scalinate di Bellagio", "Traghetto per Varenna", "Seta di Como nelle botteghe", "Como e il lungolago"]
+      },
+      {
+        id: "orta", nome: "Orta San Giulio", zona: "Piemonte",
+        cat: ["borghi"], ore: 2.5, img: "Orta San Giulio", emoji: "🏝️",
+        att: ["panorami", "cibo"],
+        dorm: ["vista", "agriturismo"],
+        desc: "Piccolo borgo sul lago con l'isola di San Giulio davanti.",
+        fare: ["La piazza sul lago", "Isola di San Giulio in barca", "Sacro Monte, con vista", "Cena in riva al lago"]
+      },
+      {
+        id: "chianti", nome: "Chianti e San Gimignano", zona: "Toscana",
+        cat: ["borghi"], ore: 2.5, img: "Chianti", emoji: "🍷",
+        att: ["cibo", "panorami"],
+        dorm: ["agriturismo", "vista"],
+        desc: "Colline toscane, castelli e vino.",
+        fare: ["Greve, Radda e Castellina", "Degustazione di Chianti Classico", "Le torri di San Gimignano", "Bistecca alla fiorentina"]
+      },
+      {
+        id: "prosecco", nome: "Colline del Prosecco", zona: "Veneto",
+        cat: ["borghi"], ore: 3, img: "Valdobbiadene", emoji: "🍾",
+        att: ["cibo", "panorami"],
+        dorm: ["agriturismo", "vista"],
+        desc: "Colline patrimonio UNESCO tra Conegliano e Valdobbiadene.",
+        fare: ["Strada del Prosecco", "Osterie senza oste tra le vigne", "Il castello di Conegliano", "Vista dalle colline"]
+      },
+      {
+        id: "valdorcia", nome: "Val d'Orcia e Montepulciano", zona: "Toscana",
+        cat: ["borghi"], ore: 3.25, img: "Val d'Orcia", emoji: "🌾",
+        att: ["cibo", "panorami"],
+        dorm: ["agriturismo", "vista"],
+        desc: "La Toscana delle cartoline: colline, cipressi e borghi in pietra.",
+        fare: ["Pienza e il pecorino", "Montepulciano e le cantine", "I cipressi di San Quirico", "Bagno Vignoni, il borgo con la vasca in piazza"]
+      },
+      {
+        id: "umbria", nome: "Assisi e i borghi umbri", zona: "Umbria",
+        cat: ["borghi", "citta"], ore: 3.75, img: "Assisi", emoji: "🕊️",
+        att: ["cibo", "musei", "panorami"],
+        dorm: ["agriturismo", "centro", "vista"],
+        desc: "Borghi in pietra sulle colline e la cucina umbra.",
+        fare: ["Basilica di San Francesco", "Spello e Bevagna", "Perugia e il cioccolato", "Tartufo e salumi umbri"]
+      }
+    ];
+
+
+    // =====================================================
+    //  SCELTE
+    // =====================================================
+
+    const STEPS = [
+      {
+        title: "Cosa volete evitare?",
+        sub: "Scegli tutto quello che non vi piace. Se va bene tutto, scegli l'ultima.",
+        groups: [{
+          id: "evita", multi: true,
+          opts: [
+            { v: "freddo",    e: "🥶", t: "Freddo e neve" },
+            { v: "tornanti",  e: "🌀", t: "Strade con tornanti" },
+            { v: "estero",    e: "🛂", t: "Andare all'estero" },
+            { v: "funivie",   e: "🚡", t: "Funivie e altezze" },
+            { v: "affollato", e: "👥", t: "Posti affollati" },
+            { v: "camminare", e: "🥾", t: "Camminare tanto" },
+            { v: "niente",    e: "👌", t: "Niente, va bene tutto", only: true, wide: true }
+          ]
+        }]
+      },
+      {
+        title: "Che viaggio avete in mente?",
+        sub: "Puoi sceglierne quanti vuoi.",
+        groups: [{
+          id: "tipo", multi: true,
+          opts: [
+            { v: "montagna", e: "🏔️", t: "Montagna con vista" },
+            { v: "citta",    e: "🏛️", t: "Città d'arte e shopping" },
+            { v: "riviera",  e: "🌊", t: "Riviera d'inverno" },
+            { v: "borghi",   e: "🍷", t: "Borghi e buon cibo" }
+          ]
+        }]
+      },
+      {
+        title: "Quanta macchina volete fare?",
+        sub: "Tempo di viaggio da casa, solo andata.",
+        groups: [{
+          id: "ore", multi: false,
+          opts: [
+            { v: 2,  e: "🚗", t: "Fino a 2 ore" },
+            { v: 3,  e: "🚙", t: "Fino a 3 ore" },
+            { v: 4,  e: "🚐", t: "Fino a 4 ore" },
+            { v: 99, e: "🛣️", t: "Anche di più, se ne vale la pena" }
+          ]
+        }]
+      },
+      {
+        title: "Quando e per quanto?",
+        sub: "",
+        groups: [
+          {
+            id: "mese", label: "Mese", multi: false,
+            opts: [
+              { v: "gen", e: "❄️", t: "Gennaio" },
+              { v: "feb", e: "💝", t: "Febbraio" },
+              { v: "any", e: "📅", t: "Indifferente", wide: true }
+            ]
+          },
+          {
+            id: "giorni", label: "Durata", multi: false,
+            opts: [
+              { v: 2, e: "🌙", t: "2 giorni",      h: "1 notte" },
+              { v: 3, e: "🌙", t: "3 giorni",      h: "2 notti" },
+              { v: 5, e: "🧳", t: "4 o 5 giorni",  h: "3-4 notti" },
+              { v: 7, e: "🗺️", t: "Una settimana", h: "6 notti" }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Cosa vi piacerebbe fare lì?",
+        sub: "Scegli tutto quello che vi piace.",
+        groups: [{
+          id: "att", multi: true,
+          opts: [
+            { v: "shopping",  e: "🛍️", t: "Shopping e negozi" },
+            { v: "mercatini", e: "🏺", t: "Mercatini e antiquariato" },
+            { v: "panorami",  e: "🌄", t: "Panorami e funivie" },
+            { v: "neve",      e: "⛄", t: "Passeggiate sulla neve" },
+            { v: "musei",     e: "🖼️", t: "Musei e monumenti" },
+            { v: "cibo",      e: "🍝", t: "Mangiare bene" },
+            { v: "eventi",    e: "🎭", t: "Eventi e feste", wide: true }
+          ]
+        }]
+      },
+      {
+        title: "Dove vi piacerebbe dormire?",
+        sub: "Anche più di una.",
+        groups: [{
+          id: "dorm", multi: true,
+          opts: [
+            { v: "centro",      e: "🏨", t: "Hotel in centro",           h: "comodo per girare a piedi" },
+            { v: "baita",       e: "🛖", t: "Baita o chalet",            h: "di montagna" },
+            { v: "agriturismo", e: "🌾", t: "Agriturismo o B&B",         h: "tranquillo" },
+            { v: "vista",       e: "🌅", t: "Hotel con una bella vista" }
+          ]
+        }]
+      }
+    ];
+
+    const LABELS = {
+      mese:   { gen: "Gennaio", feb: "Febbraio", any: "Gennaio o febbraio" },
+      giorni: { 2: "2 giorni", 3: "3 giorni", 5: "4 o 5 giorni", 7: "Una settimana" },
+      dorm:   { centro: "Hotel in centro", baita: "Baita o chalet", agriturismo: "Agriturismo o B&B", vista: "Hotel con vista" }
+    };
+
+
+    // =====================================================
+    //  STATO E FILTRI
+    // =====================================================
+
+    let state = newState();
+    let current = 0;
+    let finalists = [];
+
+    function newState() {
+      return {
+        evita: new Set(),
+        tipo: new Set(),
+        ore: null,
+        mese: null,
+        giorni: null,
+        att: new Set(),
+        dorm: new Set()
+      };
+    }
+
+    // giorni minimi in base alla distanza
+    function minDays(d) {
+      if (d.ore <= 3) return 2;
+      if (d.ore <= 4.5) return 3;
+      return 4;
+    }
+
+    // la meta va bene con le scelte fatte fino al passo "upTo"?
+    function fits(d, s, upTo) {
+      if (upTo >= 0) {
+        for (const a of s.evita) {
+          if (a !== "niente" && d[a]) return false;
+        }
+      }
+
+      if (upTo >= 1 && s.tipo.size > 0) {
+        if (!d.cat.some(c => s.tipo.has(c))) return false;
+      }
+
+      if (upTo >= 2 && s.ore !== null) {
+        if (d.ore > s.ore) return false;
+      }
+
+      if (upTo >= 3 && s.giorni !== null) {
+        if (minDays(d) > s.giorni) return false;
+      }
+
+      return true;
+    }
+
+    function countFits(s, upTo) {
+      return DEST.filter(d => fits(d, s, upTo)).length;
+    }
+
+    function cloneState(s) {
+      return {
+        evita: new Set(s.evita),
+        tipo: new Set(s.tipo),
+        ore: s.ore,
+        mese: s.mese,
+        giorni: s.giorni,
+        att: new Set(s.att),
+        dorm: new Set(s.dorm)
+      };
+    }
+
+    // un'opzione è disattivata se, scegliendola, non resta nessuna meta
+    function isDisabled(groupId, value, stepIndex) {
+      if (stepIndex > 3) return false;
+      if (value === "niente" || groupId === "mese") return false;
+
+      const test = cloneState(state);
+
+      if (groupId === "evita") test.evita.add(value);
+      if (groupId === "tipo")  test.tipo = new Set([value]);
+      if (groupId === "ore")   test.ore = value;
+      if (groupId === "giorni") test.giorni = value;
+
+      return countFits(test, stepIndex) === 0;
+    }
+
+    // quando si torna indietro e si cambia qualcosa, tolgo le scelte che non vanno più bene
+    function cleanStep(stepIndex) {
+      for (const g of STEPS[stepIndex].groups) {
+        const val = state[g.id];
+
+        if (g.multi) {
+          for (const v of [...val]) {
+            if (isDisabled(g.id, v, stepIndex)) val.delete(v);
+          }
+        } else if (val !== null && isDisabled(g.id, val, stepIndex)) {
+          state[g.id] = null;
+        }
+      }
+    }
+
+    // attività della meta che valgono nel mese scelto
+    function activeAtt(d) {
+      return d.att.filter(a => {
+        if (!d.solo || !d.solo[a]) return true;
+        return state.mese === "any" || state.mese === d.solo[a];
+      });
+    }
+
+    function eventText(d) {
+      if (!d.eventi) return "";
+      if (state.mese === "any") return Object.values(d.eventi).join(" · ");
+      return d.eventi[state.mese] || "";
+    }
+
+    function score(d) {
+      let p = 0;
+      p += d.cat.filter(c => state.tipo.has(c)).length * 3;
+      p += activeAtt(d).filter(a => state.att.has(a)).length * 2;
+      p += d.dorm.filter(x => state.dorm.has(x)).length;
+      return p;
+    }
+
+
+    // =====================================================
+    //  FOTO DA WIKIPEDIA
+    // =====================================================
+
+    const photoCache = {};
+
+    // prova a caricare un'immagine: se esiste restituisce il suo indirizzo
+    function tryImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => reject(new Error("no image"));
+        img.src = src;
+      });
+    }
+
+    // API classica di Wikipedia, con origin=* per funzionare da qualsiasi sito
+    async function fetchPageImage(lang, title) {
+      const url = `https://${lang}.wikipedia.org/w/api.php`
+        + `?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=1000`
+        + `&redirects=1&format=json&formatversion=2&origin=*`
+        + `&titles=${encodeURIComponent(title)}`;
+
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("no page");
+
+      const data = await res.json();
+      const page = data.query && data.query.pages && data.query.pages[0];
+      if (!page || !page.thumbnail) throw new Error("no image");
+
+      return tryImage(page.thumbnail.source);
+    }
+
+    async function fetchSummary(lang, title) {
+      const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("no page");
+
+      const data = await res.json();
+      if (!data.thumbnail) throw new Error("no image");
+
+      const orig = data.originalimage;
+      if (orig && orig.width <= 1000) return orig.source;
+
+      return data.thumbnail.source.replace(/\/\d+px-/, "/1000px-");
+    }
+
+    function getPhoto(d) {
+      if (photoCache[d.id]) return photoCache[d.id];
+
+      // 1. foto messa a mano nella cartella "foto" (es. foto/cortina.jpg)
+      // 2. Wikipedia italiana, poi inglese
+      // 3. se non trova niente, resta l'emoji
+      photoCache[d.id] = tryImage(`foto/${d.id}.jpg`)
+        .catch(() => fetchPageImage("it", d.img))
+        .catch(() => fetchSummary("it", d.img))
+        .catch(() => fetchPageImage("en", d.en || d.img))
+        .catch(() => fetchSummary("en", d.en || d.img))
+        .catch(() => null);
+
+      return photoCache[d.id];
+    }
+
+    async function putPhoto(d, container) {
+      const src = await getPhoto(d);
+      if (!src) return;
+
+      const img = document.createElement("img");
+      img.alt = d.nome;
+      img.onload = () => {
+        img.classList.add("loaded");
+        const fb = container.querySelector(".fallback");
+        if (fb) fb.remove();
+      };
+      img.onerror = () => img.remove();
+      img.src = src;
+
+      container.prepend(img);
+    }
+
+
+    // =====================================================
+    //  SCHERMATE
+    // =====================================================
+
+    const $ = id => document.getElementById(id);
+
+    function show(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      $(id).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+
+    // ---------- Cuore ----------
+
+    $("heart").addEventListener("click", () => {
+      const heart = $("heart");
+      if (heart.classList.contains("zoom")) return;
+
+      heart.classList.add("zoom");
+      $("tapHint").style.opacity = 0;
+
+      setTimeout(() => {
+        show("message");
+        $("intro").classList.add("fade");
+        playMessage();
+      }, 1300);
+
+      setTimeout(() => $("intro").remove(), 2400);
+    });
+
+    function playMessage() {
+      const lines = document.querySelectorAll("#message .line");
+
+      lines.forEach((line, i) => {
+        setTimeout(() => line.classList.add("show"), 700 + i * 1100);
+      });
+
+      setTimeout(() => $("startBtn").classList.add("show"), 700 + lines.length * 1100 + 300);
+    }
+
+    $("startBtn").addEventListener("click", () => {
+      current = 0;
+      show("quiz");
+      renderStep();
+    });
+
+
+    // ---------- Passi ----------
+
+    function renderRoad() {
+      const total = STEPS.length;
+      const pct = (current / (total - 1)) * 100;
+
+      let html = `<div class="road-line"></div><div class="road-done" style="width:${pct}%"></div>`;
+
+      for (let i = 0; i < total; i++) {
+        const left = (i / (total - 1)) * 100;
+        html += `<div class="road-stop ${i <= current ? "done" : ""}" style="left:${left}%"></div>`;
+      }
+
+      html += `<div class="car" style="left:${pct}%">🚗</div>`;
+      $("road").innerHTML = html;
+    }
+
+    function renderStep() {
+      cleanStep(current);
+
+      const step = STEPS[current];
+
+      renderRoad();
+      $("stepCount").textContent = `Tappa ${current + 1} di ${STEPS.length}`;
+      $("stepTitle").textContent = step.title;
+      $("stepSub").textContent = step.sub;
+      $("stepSub").style.display = step.sub ? "block" : "none";
+
+      const box = $("groups");
+      box.innerHTML = "";
+
+      for (const g of step.groups) {
+        if (g.label) {
+          const lab = document.createElement("div");
+          lab.className = "group-label";
+          lab.textContent = g.label;
+          box.appendChild(lab);
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "options";
+
+        for (const o of g.opts) {
+          const off = isDisabled(g.id, o.v, current);
+          const on = g.multi ? state[g.id].has(o.v) : state[g.id] === o.v;
+
+          const btn = document.createElement("button");
+          btn.className = "opt" + (on ? " on" : "") + (off ? " off" : "") + (o.wide ? " wide" : "");
+
+          let hint = o.h ? `<span class="hint">${o.h}</span>` : "";
+          if (off) hint = `<span class="hint">nessuna meta con queste scelte</span>`;
+
+          btn.innerHTML = `
+            <span class="emoji">${o.e}</span>
+            <span>
+              <span class="label">${o.t}</span><br>
+              ${hint}
+            </span>
+            <span class="check">✓</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            if (off) return;
+            choose(g, o);
+          });
+
+          grid.appendChild(btn);
+        }
+
+        box.appendChild(grid);
+      }
+
+      $("backBtn").style.visibility = current === 0 ? "hidden" : "visible";
+      $("nextBtn").textContent = current === STEPS.length - 1 ? "Scopri le mete ✨" : "Avanti";
+      $("nextBtn").disabled = !stepComplete();
+    }
+
+    function choose(g, o) {
+      if (g.multi) {
+        const set = state[g.id];
+
+        if (o.only) {
+          const wasOn = set.has(o.v);
+          set.clear();
+          if (!wasOn) set.add(o.v);
+        } else {
+          set.delete("niente");
+          set.has(o.v) ? set.delete(o.v) : set.add(o.v);
+        }
+      } else {
+        state[g.id] = o.v;
+      }
+
+      renderStep();
+    }
+
+    function stepComplete() {
+      return STEPS[current].groups.every(g =>
+        g.multi ? state[g.id].size > 0 : state[g.id] !== null
+      );
+    }
+
+    $("nextBtn").addEventListener("click", () => {
+      if (!stepComplete()) return;
+
+      if (current < STEPS.length - 1) {
+        current++;
+        renderStep();
+        window.scrollTo(0, 0);
+      } else {
+        showResults();
+      }
+    });
+
+    $("backBtn").addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderStep();
+        window.scrollTo(0, 0);
+      }
+    });
+
+
+    // ---------- Cartoline ----------
+
+    function showResults() {
+      finalists = DEST
+        .filter(d => fits(d, state, 3))
+        .map(d => ({ d, p: score(d) }))
+        .sort((a, b) => b.p - a.p || a.d.ore - b.d.ore)
+        .slice(0, 3)
+        .map(x => x.d);
+
+      const box = $("cards");
+      box.innerHTML = "";
+
+      finalists.forEach((d, i) => {
+        const ev = eventText(d);
+
+        const card = document.createElement("div");
+        card.className = "postcard";
+        card.innerHTML = `
+          <div class="postcard-inner">
+            <div class="face front">
+              <div class="fallback">${d.emoji}</div>
+              <span class="badge">🚗 circa ${hours(d.ore)}</span>
+              <span class="badge rank">${i + 1}ª scelta</span>
+              <div class="caption">
+                <div class="place">${d.nome}</div>
+                <div class="zone">${d.zona}</div>
+              </div>
+              <span class="turn">gira ↻</span>
+            </div>
+
+            <div class="face back">
+              <h3>${d.nome}</h3>
+              <p class="desc">${d.desc}</p>
+              <ul>${d.fare.map(f => `<li>${f}</li>`).join("")}</ul>
+              <p class="meta">
+                🚗 circa ${hours(d.ore)} di macchina · da ${minDays(d)} giorni in su
+                ${ev ? `<br><span class="event">🎉 ${ev}</span>` : ""}
+              </p>
+              <div class="actions">
+                <button class="btn btn-ghost flip-back">↻</button>
+                <button class="btn btn-gold pick">Scelgo questa ❤️</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".front").addEventListener("click", () => card.classList.add("flipped"));
+        card.querySelector(".flip-back").addEventListener("click", () => card.classList.remove("flipped"));
+        card.querySelector(".pick").addEventListener("click", () => showVoucher(d));
+
+        box.appendChild(card);
+        putPhoto(d, card.querySelector(".front"));
+      });
+
+      show("results");
+    }
+
+    function hours(h) {
+      const full = Math.floor(h);
+      const min = Math.round((h - full) * 60);
+
+      if (min === 0) return full === 1 ? "1 ora" : `${full} ore`;
+      return `${full}h ${min}'`;
+    }
+
+    $("restartBtn").addEventListener("click", () => {
+      state = newState();
+      current = 0;
+      show("quiz");
+      renderStep();
+    });
+
+
+    // ---------- Buono viaggio ----------
+
+    function showVoucher(d) {
+      const ev = eventText(d);
+
+      const todo = d.fare.slice(0, 3);
+
+      const sleep = d.dorm
+        .filter(x => state.dorm.has(x))
+        .map(x => LABELS.dorm[x]);
+
+      const sleepText = sleep.length ? sleep.join(" o ") : LABELS.dorm[d.dorm[0]];
+
+      $("ticket").innerHTML = `
+        <div class="ticket-photo" id="ticketPhoto">
+          <span class="stamp">Buono viaggio</span>
+        </div>
+
+        <div class="ticket-body">
+          <div class="title">Destinazione</div>
+          <h2>${d.nome}</h2>
+          <div class="zone">${d.zona}</div>
+
+          <div class="fields">
+            <div class="field">
+              <div class="k">Per</div>
+              <div class="v">Mamma e papà</div>
+            </div>
+            <div class="field">
+              <div class="k">In macchina</div>
+              <div class="v">circa ${hours(d.ore)}</div>
+            </div>
+            <div class="field">
+              <div class="k">Quando</div>
+              <div class="v">${LABELS.mese[state.mese]}</div>
+            </div>
+            <div class="field">
+              <div class="k">Durata</div>
+              <div class="v">${LABELS.giorni[state.giorni]}</div>
+            </div>
+            <div class="field full">
+              <div class="k">Da fare</div>
+              <div class="v">${todo.join(" · ")}</div>
+            </div>
+            <div class="field full">
+              <div class="k">Dove dormire</div>
+              <div class="v">${sleepText}</div>
+            </div>
+            ${ev ? `
+            <div class="field full">
+              <div class="k">Da non perdere</div>
+              <div class="v">🎉 ${ev}</div>
+            </div>` : ""}
+          </div>
+        </div>
+
+        <div class="tear"><span class="l"></span><span class="r"></span></div>
+
+        <div class="ticket-foot">
+          <div class="screenshot">📸 Fai uno screenshot e mandalo a Lorenzo</div>
+          <div class="from">Buon compleanno ❤️</div>
+        </div>
+      `;
+
+      getPhoto(d).then(src => {
+        if (!src) return;
+        const img = document.createElement("img");
+        img.alt = d.nome;
+        img.src = src;
+        $("ticketPhoto").prepend(img);
+      });
+
+      show("voucher");
+      confetti();
+    }
+
+    $("changeBtn").addEventListener("click", () => {
+      document.querySelectorAll(".postcard").forEach(c => c.classList.remove("flipped"));
+      show("results");
+    });
+
+    function confetti() {
+      const colors = ["#e8b04b", "#e0475b", "#f4f7fb", "#c9d8ec", "#7fb3ff"];
+
+      for (let i = 0; i < 90; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = 2.2 + Math.random() * 2 + "s";
+        c.style.animationDelay = Math.random() * 0.6 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }
+
+
+    // =====================================================
+    //  NEVE
+    // =====================================================
+
+    (function snow() {
+      const canvas = $("snow");
+      const ctx = canvas.getContext("2d");
+      let flakes = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const n = Math.round(window.innerWidth / 8);
+        flakes = Array.from({ length: n }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.8 + Math.random() * 2.2,
+          s: 0.3 + Math.random() * 0.9,
+          w: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+
+        for (const f of flakes) {
+          f.y += f.s;
+          f.w += 0.01;
+          f.x += Math.sin(f.w) * 0.3;
+
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+
+  </script>
+</body>
+</html>
